@@ -1,0 +1,897 @@
+[
+  {
+    "type": "h1",
+    "text": "BAB I"
+  },
+  {
+    "type": "h1",
+    "text": "PENDAHULUAN"
+  },
+  {
+    "type": "h2",
+    "text": "1.1 Latar Belakang"
+  },
+  {
+    "type": "p",
+    "text": "Industri pengolahan makanan modern menuntut standar operasional yang sangat ketat, baik dari segi keandalan mesin produksi maupun manajemen higienitas. PT. Charoen Pokphand - Food Division merupakan salah satu fasilitas manufaktur pangan berskala besar yang menerapkan zonasi lingkungan kerja secara disiplin, yakni Clean Area dan Dirty Area. Berbeda dengan industri yang kental dengan otomasi PLC terprogram, sebagian besar permesinan di pabrik ini masih mengandalkan sistem kontrol konvensional (hardwired). Keahlian dasar kelistrikan industri, perakitan panel dengan logika sirkuit (relay logic), serta konfigurasi motor 3 fasa menggunakan Direct On Line (DOL) starter menjadi keahlian teknis mutlak yang harus diterapkan."
+  },
+  {
+    "type": "p",
+    "text": "Di samping lini mesin, fasilitas pendingin berskala raksasa merupakan urat nadi industri pangan. Sistem Refrigerasi Amonia (NH3) di pabrik ini menerapkan siklus dua tahap (two-stage) untuk menangani beban suhu ekstrem yang beragam, mulai dari suhu sejuk pada ruang packing hingga suhu sangat rendah pada Air Blast Freezer (ABF). Pengawasan parameter yang sangat ketat di Motor Control Center (MCC) sangat diperlukan untuk mencegah overheating pada kompresor Booster dan memastikan kelancaran suplai amonia cair ke seluruh ruangan produksi dan penyimpanan."
+  },
+  {
+    "type": "p",
+    "text": "Di tengah intensitas operasional konvensional tersebut, manajemen data harian menjadi kendala yang signifikan. Pertama, proses perhitungan jumlah ayam dari truk logistik masih dilakukan secara manual. Hal ini sangat rentan terhadap human error karena kelelahan operator maupun keterbatasan waktu pada saat bongkar muat berlangsung. Kedua, pencatatan parameter mesin (history card) dan parameter amonia di seluruh departemen masih menggunakan sistem berbasis kertas (manual logsheet). Kertas rentan rusak atau hilang, terutama jika terpapar kelembaban di Dirty Area, dan membuat proses rekapitulasi data oleh supervisor memakan waktu yang sangat lama serta rawan terjadi kesalahan pencatatan ulang (re-entry error)."
+  },
+  {
+    "type": "p",
+    "text": "Sebagai solusi komprehensif atas permasalahan tersebut, penulis menginisiasi Proyek Digitalisasi Ganda selama pelaksanaan Praktik Kerja Lapangan. Inisiatif pertama adalah implementasi LB-Counter Berbasis Kecerdasan Buatan (YOLOv8) untuk mengotomatisasi penghitungan ayam secara real-time menggunakan kamera pengawas. Inisiatif kedua adalah perancangan Sistem Web Logsheet Digital (Paperless) lintas departemen yang memungkinkan input data langsung melalui gawai, menyimpan seluruh data history mesin secara terpusat, dan menyajikan dashboard monitoring secara instan. Kedua inisiatif ini menjembatani infrastruktur konvensional pabrik menuju efisiensi era Industri 4.0, sekaligus menjadi wahana penerapan ilmu Teknik Mekatronika secara menyeluruh, mulai dari kelistrikan industri konvensional, mekanika, sistem refrigerasi, hingga kecerdasan buatan dan pengembangan perangkat lunak."
+  },
+  {
+    "type": "h2",
+    "text": "1.2 Rumusan Masalah"
+  },
+  {
+    "type": "p",
+    "text": "Berdasarkan latar belakang yang telah diuraikan, rumusan masalah dalam pelaksanaan Praktik Kerja Lapangan ini adalah:"
+  },
+  {
+    "type": "numbered",
+    "text": "Bagaimana metode analisis, instalasi rangkaian kontrol (termasuk DOL motor 3 fasa), dan troubleshooting pada sistem mekanis-kelistrikan konvensional dengan mematuhi standar sanitasi zonasi Clean Area dan Dirty Area?",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Bagaimana mekanisme siklus Refrigerasi Amonia (NH3) dua tahap (two-stage) bekerja, serta bagaimana prosedur pemantauan parameter sistem tersebut melalui logsheet harian?",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Bagaimana tahapan perancangan, integrasi hardware-software, dan evaluasi dari Sistem Penghitung Ayam (LB-Counter) berbasis AI YOLOv8?",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Bagaimana merancang dan mengimplementasikan sistem Logsheet Paperless berbasis website terpusat untuk menggantikan pencatatan data konvensional di seluruh departemen?",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "1.3 Tujuan Kegiatan Praktik Kerja Lapangan"
+  },
+  {
+    "type": "p",
+    "text": "Adapun tujuan dari pelaksanaan kegiatan Praktik Kerja Lapangan ini adalah:"
+  },
+  {
+    "type": "numbered",
+    "text": "Menguasai troubleshooting kelistrikan hardwired (relay logic), pemeliharaan sensor diskret mekanis, serta penanganan kerusakan pada mesin non-PLC di lingkungan pabrik pangan.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Memahami secara mendalam parameter operasional kritis (suhu, tekanan, arus) pada sistem kompresi Refrigerasi Amonia two-stage dan evaporative condenser.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Mengembangkan dan menerapkan model Visi Komputer (AI) yang dioptimasi untuk mendeteksi dan melacak pergerakan objek secara real-time di lingkungan logistik industri.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Membangun basis data terintegrasi dan antarmuka website (UI/UX) sebagai wadah input harian logsheet dan pemantauan riwayat perbaikan mesin lintas departemen.",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "1.4 Manfaat Kegiatan Praktik Kerja Lapangan"
+  },
+  {
+    "type": "p",
+    "text": "Kegiatan Praktik Kerja Lapangan ini diharapkan dapat memberikan manfaat sebagai berikut:"
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Mahasiswa: Meningkatkan hard skill komprehensif mulai dari mekanika berat, kelistrikan daya industri, hingga software engineering (AI dan Pengembangan Web). Mahasiswa juga memperoleh soft skill terkait budaya kerja sanitasi dan keselamatan kerja (LOTO).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Perusahaan: Mendapatkan bantuan tenaga perawatan harian (Preventive Maintenance/Corrective Maintenance) dan memperoleh dua aset digital baru yang langsung berfungsi, yaitu sistem AI LB-Counter dan Web Logsheet Paperless, untuk memangkas downtime, mengamankan data, dan menekan angka kesalahan logistik.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Institusi Pendidikan: Menjadi bukti relevansi pendidikan vokasi Politeknik dalam mencetak lulusan yang tidak hanya handal di bidang perangkat keras kelistrikan konvensional, tetapi juga adaptif merancang perangkat lunak modern untuk kebutuhan industri.",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "1.5 Waktu dan Tempat Pelaksanaan"
+  },
+  {
+    "type": "p",
+    "text": "Kegiatan Praktik Kerja Lapangan (PKL) ini dilaksanakan oleh penulis, mahasiswa semester VI Program Studi Sarjana Terapan (D4) Teknik Mekatronika, Jurusan Teknik Mesin, Politeknik Negeri Ujung Pandang, dengan rincian sebagai berikut:"
+  },
+  {
+    "type": "bullet",
+    "text": "Waktu Pelaksanaan: 3 (tiga) bulan, terhitung sejak tanggal penerjunan hingga penarikan mahasiswa PKL sesuai kalender akademik yang berlaku.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Tempat Pelaksanaan: PT. Charoen Pokphand Indonesia - Food Division, ditempatkan pada Departemen Maintenance yang membawahi pemeliharaan mesin produksi, sistem refrigerasi amonia, serta turut serta dalam proyek digitalisasi pabrik.",
+    "level": 0
+  },
+  {
+    "type": "p",
+    "text": "Selama masa penempatan tersebut, penulis mengikuti jadwal kerja shift yang berlaku di perusahaan, terlibat langsung dalam kegiatan preventive maintenance (PM) dan corrective maintenance (CM) harian, serta mengembangkan dua proyek digitalisasi sebagai kontribusi tambahan bagi perusahaan."
+  },
+  {
+    "type": "pagebreak"
+  },
+  {
+    "type": "h1",
+    "text": "BAB II"
+  },
+  {
+    "type": "h1",
+    "text": "LANDASAN TEORI"
+  },
+  {
+    "type": "h2",
+    "text": "2.1 Gambaran Umum Perusahaan"
+  },
+  {
+    "type": "p",
+    "text": "PT. Charoen Pokphand Indonesia Tbk merupakan salah satu perusahaan agroindustri terbesar di Indonesia yang bergerak pada bidang pakan ternak (feed), pembibitan (breeding), dan pengolahan makanan olahan berbahan dasar unggas (food division). Food Division sebagai unit usaha hilir (downstream) perusahaan berfokus pada pemrosesan ayam segar menjadi produk makanan olahan siap masak dan siap saji yang didistribusikan ke pasar modern maupun tradisional di seluruh Indonesia."
+  },
+  {
+    "type": "p",
+    "text": "Sebagai fasilitas pengolahan pangan berskala industri, PT. Charoen Pokphand Food Division menerapkan standar keamanan pangan yang ketat, mengacu pada prinsip Hazard Analysis Critical Control Point (HACCP) dan Good Manufacturing Practice (GMP). Salah satu penerapan paling nyata dari standar tersebut adalah pemisahan zona kerja secara tegas antara Dirty Area (area penerimaan bahan baku, pembongkaran, dan penggilingan) dan Clean Area (area pemasakan, pembekuan, dan pengemasan), yang bertujuan mencegah kontaminasi silang (cross-contamination) pada produk pangan yang telah melalui proses pemasakan."
+  },
+  {
+    "type": "h2",
+    "text": "2.2 Visi dan Misi Perusahaan"
+  },
+  {
+    "type": "p",
+    "text": "Perusahaan mengusung visi untuk menjadi perusahaan agroindustri dan makanan olahan berbasis protein hewani yang terpercaya, unggul, dan berkelanjutan, baik di pasar domestik maupun internasional. Guna mewujudkan visi tersebut, perusahaan menjalankan misi yang berorientasi pada penyediaan produk pangan yang aman, bergizi, dan berkualitas tinggi bagi konsumen; peningkatan efisiensi produksi melalui inovasi teknologi dan otomasi industri; serta pengembangan sumber daya manusia yang kompeten dan berintegritas untuk mendukung keberlanjutan bisnis jangka panjang."
+  },
+  {
+    "type": "h2",
+    "text": "2.3 Struktur Organisasi Perusahaan"
+  },
+  {
+    "type": "p",
+    "text": "Secara struktural, PT. Charoen Pokphand Food Division dipimpin oleh seorang Kepala Pabrik (Plant Manager) yang membawahi beberapa departemen fungsional, di antaranya Departemen Produksi, Departemen Quality Control (QC), Departemen Personalia dan Umum (HRGA), Departemen Purchasing, serta Departemen Maintenance atau Teknik. Departemen Maintenance sendiri terbagi menjadi beberapa seksi kerja, yaitu seksi kelistrikan (electrical), seksi mekanik (mechanical), dan seksi refrigerasi/utility yang menangani sistem pendingin amonia berskala pabrik. Penulis ditempatkan pada Departemen Maintenance dan berkoordinasi langsung dengan pembimbing lapangan di seksi tersebut selama pelaksanaan PKL."
+  },
+  {
+    "type": "h2",
+    "text": "2.4 Sistem Kontrol Konvensional dan Relay Logic"
+  },
+  {
+    "type": "p",
+    "text": "Sistem kontrol konvensional atau hardwired control adalah suatu sistem pengendalian mesin yang logika kerjanya dibentuk sepenuhnya oleh rangkaian komponen kelistrikan fisik, tanpa melibatkan program perangkat lunak seperti pada Programmable Logic Controller (PLC). Logika kendali diwujudkan melalui interkoneksi kontak-kontak relay, kontaktor, dan Thermal Overload Relay (TOR) yang tersusun sedemikian rupa sehingga membentuk fungsi logika AND, OR, dan NOT secara elektromekanis, dikenal dengan istilah relay logic."
+  },
+  {
+    "type": "p",
+    "text": "Komponen kontak pada relay dan kontaktor terbagi menjadi dua jenis, yaitu Normally Open (NO) yang dalam kondisi normal berada pada posisi terbuka (tidak menghantarkan arus), dan Normally Closed (NC) yang dalam kondisi normal berada pada posisi tertutup (menghantarkan arus). Kombinasi kedua jenis kontak inilah yang membentuk logika interlock, sekuensial start-stop, serta sistem proteksi motor listrik terhadap kondisi beban lebih (overload)."
+  },
+  {
+    "type": "p",
+    "text": "Motor listrik 3 fasa pada sistem konvensional umumnya dijalankan menggunakan metode Direct On Line (DOL) starter, yaitu metode pengasutan motor yang menghubungkan motor langsung ke sumber tegangan penuh melalui kontaktor utama. Rangkaian DOL dilengkapi dengan TOR sebagai proteksi terhadap arus lebih, serta push button start/stop sebagai elemen input manual bagi operator."
+  },
+  {
+    "type": "h2",
+    "text": "2.5 Instrumentasi Diskret dan Otomasi Sekuensial Mekanis"
+  },
+  {
+    "type": "p",
+    "text": "Pada sistem non-PLC, pengaturan urutan kerja mesin (sequential control) diwujudkan melalui kombinasi timer relay (analog maupun digital) dan counter elektronik diskret. Timer relay berfungsi menunda atau membatasi durasi kerja suatu aktuator, misalnya durasi pengadukan pada mixer atau jeda waktu mundurnya silinder pneumatik, sedangkan counter digunakan untuk menghitung siklus kerja suatu proses secara berulang."
+  },
+  {
+    "type": "p",
+    "text": "Selain itu, sistem juga bergantung pada komponen input/output mekanis seperti limit switch, micro switch, foot switch, dan push button yang berfungsi sebagai sensor posisi maupun elemen kendali manual. Berbeda dengan sensor pada sistem berbasis PLC yang sinyalnya diproses secara digital oleh program, pada sistem konvensional komponen-komponen ini bertindak langsung memutus atau menyambung arus utama pada rangkaian kendali."
+  },
+  {
+    "type": "p",
+    "text": "Pengendalian suhu pada mesin-mesin proses seperti fryer maupun sealer memanfaatkan Temperature Controller diskret yang bekerja berdasarkan pembacaan sensor termokopel atau Resistance Temperature Detector (RTD) tipe PT100. Adapun pengaturan kecepatan motor pada sistem konveyor umumnya memanfaatkan Variable Frequency Drive (VFD atau inverter) yang parameternya diatur secara manual melalui keypad panel, tanpa instruksi dari program komputer."
+  },
+  {
+    "type": "h2",
+    "text": "2.6 Sistem Refrigerasi Amonia (NH3) Industri Dua Tahap"
+  },
+  {
+    "type": "p",
+    "text": "Refrigerasi amonia merupakan sistem pendinginan berskala industri yang memanfaatkan amonia (NH3) sebagai fluida kerja (refrigeran) karena efisiensi termodinamikanya yang tinggi serta biaya operasional yang relatif ekonomis untuk kapasitas pendinginan besar. Pada fasilitas dengan rentang beban suhu yang sangat lebar, mulai dari suhu sejuk ruang packing (sekitar 10-15 derajat Celsius) hingga suhu ekstrem pembekuan cepat pada Air Blast Freezer (dapat mencapai -35 hingga -40 derajat Celsius), sistem dirancang menggunakan konfigurasi dua tahap (two-stage compression) agar rasio kompresi pada tiap tahap tetap berada dalam batas efisiensi dan keandalan kompresor."
+  },
+  {
+    "type": "p",
+    "text": "Siklus refrigerasi dua tahap secara umum tersusun atas lima komponen utama, yaitu kompresor, kondensor evaporatif, tangki penampung (receiver dan intercooler), evaporator, serta panel kontrol Motor Control Center (MCC) sebagai pusat pemantauan dan kendali seluruh unit."
+  },
+  {
+    "type": "h3",
+    "text": "2.6.1 Kompresor"
+  },
+  {
+    "type": "p",
+    "text": "Kompresor berfungsi menghisap gas refrigeran bertekanan dan bersuhu rendah dari sisi evaporator, kemudian memampatkannya menjadi gas bertekanan dan bersuhu tinggi agar dapat dikondensasikan kembali menjadi cairan. Pada sistem dua tahap, kompresor tahap rendah (booster) menangani beban suhu ekstrem dan mengalirkan gas hasil kompresi awal menuju intercooler sebelum dihisap oleh kompresor tahap tinggi. Parameter operasional kritis yang wajib dipantau meliputi tekanan hisap (suction pressure), tekanan buang (discharge pressure), arus motor, serta suhu oli pelumas kompresor guna mencegah kondisi overheat."
+  },
+  {
+    "type": "h3",
+    "text": "2.6.2 Kondensor Evaporatif (Evaporative Condenser)"
+  },
+  {
+    "type": "p",
+    "text": "Kondensor evaporatif berfungsi membuang kalor yang dibawa oleh gas refrigeran bertekanan tinggi ke udara bebas. Prinsip kerjanya memanfaatkan proses evaporasi air yang disemprotkan pada permukaan pipa berisi gas panas, dibantu oleh aliran udara paksa dari kipas berkapasitas besar, sehingga gas di dalam pipa mengalami kondensasi menjadi cairan bertekanan tinggi."
+  },
+  {
+    "type": "h3",
+    "text": "2.6.3 Tangki Receiver dan Intercooler"
+  },
+  {
+    "type": "p",
+    "text": "Cairan refrigeran hasil kondensasi ditampung pada High Receiver sebagai tandon utama sebelum didistribusikan ke seluruh pabrik. Selanjutnya cairan tersebut mengalir menuju Low Receiver, di mana terjadi penurunan tekanan yang menyebabkan penurunan suhu secara drastis serta pemisahan fase cair dan gas. Cairan dingin pada Low Receiver kemudian dipompa menuju evaporator di tiap ruangan, sementara gas yang menguap ditarik kembali oleh kompresor. Intercooler berfungsi mendinginkan gas buangan kompresor booster yang bersuhu sangat tinggi akibat rasio kompresi ekstrem, menggunakan metode injeksi amonia cair, sebelum gas tersebut dihisap oleh kompresor tahap kedua guna mencegah kerusakan akibat overheat."
+  },
+  {
+    "type": "h3",
+    "text": "2.6.4 Evaporator dan Ruang Pendinginan"
+  },
+  {
+    "type": "p",
+    "text": "Evaporator berupa jaringan pipa yang dipasang pada plafon ruangan, dilengkapi kipas (fan evaporator) untuk mensirkulasikan udara dingin ke seluruh ruangan. Setiap ruangan memiliki fungsi dan target suhu yang berbeda, di antaranya Air Blast Freezer (ABF) untuk pembekuan cepat, Cold Storage (CS) untuk penyimpanan produk beku jangka panjang, Anteroom sebagai ruang transisi untuk mencegah kontak langsung udara panas dan dingin, serta Chilling Room, Preparation Room, dan Packing Room untuk menjaga suhu sejuk selama proses pemotongan dan pengemasan berlangsung."
+  },
+  {
+    "type": "h3",
+    "text": "2.6.5 Panel Kontrol / Motor Control Center (MCC)"
+  },
+  {
+    "type": "p",
+    "text": "MCC merupakan pusat kendali dan pemantauan seluruh unit refrigerasi, dilengkapi indikator status Run/Trip pada tiap motor kompresor, pompa, dan fan evaporator, serta indikator digital pembacaan tekanan dan suhu secara real-time dari setiap tangki dan ruangan. Data-data inilah yang secara rutin dicatat pada logsheet operasional harian."
+  },
+  {
+    "type": "h2",
+    "text": "2.7 Keselamatan Kerja: Lockout/Tagout (LOTO)"
+  },
+  {
+    "type": "p",
+    "text": "Lockout/Tagout (LOTO) adalah prosedur keselamatan kerja standar yang bertujuan memastikan sumber energi berbahaya (listrik, pneumatik, mekanis) telah diisolasi secara total sebelum dilakukan aktivitas perbaikan atau perawatan mesin. Pada sistem konvensional yang tidak memiliki mekanisme penguncian digital melalui program, penerapan LOTO dilakukan secara fisik pada sakelar utama (Main Circuit Breaker) di panel kelistrikan dan pada katup utama pasokan udara pneumatik, dilengkapi dengan gembok dan label peringatan (tag) untuk mencegah pengoperasian mesin secara tidak sengaja oleh pihak lain selama perbaikan berlangsung."
+  },
+  {
+    "type": "h2",
+    "text": "2.8 Kecerdasan Buatan untuk Deteksi dan Pelacakan Objek (Computer Vision)"
+  },
+  {
+    "type": "p",
+    "text": "Computer vision adalah cabang kecerdasan buatan yang memungkinkan komputer memahami dan menginterpretasikan informasi visual dari gambar atau video. Salah satu penerapannya adalah object detection, yaitu proses mengidentifikasi dan menentukan lokasi objek tertentu di dalam sebuah frame gambar, biasanya direpresentasikan dalam bentuk kotak pembatas (bounding box)."
+  },
+  {
+    "type": "p",
+    "text": "You Only Look Once (YOLO) merupakan salah satu arsitektur deep learning yang populer untuk tugas object detection karena kemampuannya melakukan deteksi secara real-time dengan akurasi tinggi. YOLOv8 sebagai versi lanjutan dari arsitektur ini menawarkan peningkatan kecepatan inferensi dan akurasi deteksi, serta mendukung proses pelatihan ulang (retraining) menggunakan dataset khusus agar model dapat mengenali objek spesifik, dalam hal ini adalah ayam yang bergerak pada jalur konveyor maupun proses bongkar muat."
+  },
+  {
+    "type": "p",
+    "text": "Untuk mencegah penghitungan ganda terhadap objek yang sama pada frame-frame berurutan, diperlukan algoritma multi-object tracking seperti ByteTrack atau BoT-SORT. Algoritma ini memberikan identitas unik (ID) pada setiap objek terdeteksi dan mempertahankan identitas tersebut selama objek bergerak di dalam frame, sehingga sistem dapat menentukan kapan suatu objek benar-benar melewati garis hitung virtual (counting line) tanpa terhitung berulang kali."
+  },
+  {
+    "type": "p",
+    "text": "Guna mendukung implementasi model AI pada perangkat keras dengan sumber daya terbatas (tanpa kartu grafis/GPU khusus), model dapat dikonversi ke dalam format OpenVINO, yaitu toolkit optimasi inferensi dari Intel yang memungkinkan model deep learning berjalan secara efisien pada unit pemrosesan CPU standar tanpa mengorbankan kecepatan pemrosesan secara signifikan."
+  },
+  {
+    "type": "h2",
+    "text": "2.9 Kerangka Pengembangan Aplikasi Web (Flask dan Basis Data Relasional)"
+  },
+  {
+    "type": "p",
+    "text": "Flask adalah kerangka kerja (framework) pengembangan aplikasi web berbasis bahasa pemrograman Python yang bersifat ringan (microframework) dan fleksibel. Flask umum digunakan untuk membangun antarmuka dashboard yang mengintegrasikan proses pengolahan data di sisi backend dengan tampilan yang interaktif di sisi pengguna (frontend), sehingga cocok digunakan sebagai antarmuka pemantauan sistem berbasis AI maupun sistem input data digital."
+  },
+  {
+    "type": "p",
+    "text": "Basis data relasional seperti MySQL digunakan untuk menyimpan data secara terstruktur dalam bentuk tabel-tabel yang saling berelasi. Perancangan basis data yang baik memerlukan Entity Relationship Diagram (ERD) sebagai representasi visual hubungan antartabel, sehingga data dari berbagai departemen dapat diintegrasikan secara konsisten dan mendukung fitur otentikasi pengguna berbasis peran (role-based access), seperti Operator, Teknisi, dan Supervisor, guna menjaga keamanan dan validitas data."
+  },
+  {
+    "type": "pagebreak"
+  },
+  {
+    "type": "h1",
+    "text": "BAB III"
+  },
+  {
+    "type": "h1",
+    "text": "METODE PELAKSANAAN PRAKTIK KERJA LAPANGAN"
+  },
+  {
+    "type": "h2",
+    "text": "3.1 Waktu dan Tempat Pelaksanaan"
+  },
+  {
+    "type": "p",
+    "text": "Praktik Kerja Lapangan dilaksanakan selama 3 (tiga) bulan di PT. Charoen Pokphand Indonesia - Food Division, dengan penempatan pada Departemen Maintenance. Selama masa penempatan tersebut, penulis mengikuti jadwal kerja normatif perusahaan dan berada di bawah bimbingan langsung pembimbing lapangan pada seksi kelistrikan, mekanik, dan refrigerasi."
+  },
+  {
+    "type": "h2",
+    "text": "3.2 Teknik Pengumpulan Data"
+  },
+  {
+    "type": "p",
+    "text": "Dalam menyusun laporan ini, penulis menggunakan beberapa teknik pengumpulan data sebagai berikut:"
+  },
+  {
+    "type": "bullet",
+    "text": "Observasi Lapangan: Pengamatan langsung terhadap proses kerja mesin produksi, sistem refrigerasi amonia, serta alur kerja operator pada zona Clean Area dan Dirty Area.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Praktik Kerja Langsung (Hands-on): Keterlibatan langsung dalam kegiatan preventive maintenance dan corrective maintenance bersama tim teknisi lapangan.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Wawancara: Diskusi dan tanya jawab dengan pembimbing lapangan serta operator/teknisi terkait prosedur kerja standar dan penanganan gangguan mesin.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Studi Dokumentasi: Pengumpulan dan analisis logsheet, history card mesin, dan dokumen Standard Operating Procedure (SOP) perusahaan.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Studi Literatur: Kajian pustaka dari buku, jurnal, dan sumber ilmiah lain yang relevan dengan topik kelistrikan industri, refrigerasi, serta kecerdasan buatan.",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "3.3 Tahapan Pelaksanaan Kegiatan"
+  },
+  {
+    "type": "p",
+    "text": "Pelaksanaan Praktik Kerja Lapangan disusun melalui beberapa tahapan sistematis sebagai berikut:"
+  },
+  {
+    "type": "numbered",
+    "text": "Tahap Orientasi dan Adaptasi: Pengenalan lingkungan kerja, prosedur keselamatan kerja (safety induction), struktur organisasi, serta prosedur zonasi Clean Area dan Dirty Area.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Tahap Pendampingan Teknisi (On the Job Training): Pendampingan langsung bersama teknisi senior dalam kegiatan maintenance harian pada sistem kelistrikan konvensional, mekanis, dan refrigerasi amonia.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Tahap Identifikasi Masalah dan Perancangan Solusi Digital: Identifikasi permasalahan manajemen data (penghitungan ayam manual dan logsheet kertas), dilanjutkan dengan perancangan solusi digital berupa sistem LB-Counter berbasis AI dan Web Logsheet Paperless.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Tahap Implementasi dan Pengujian: Pengembangan program, pengujian akurasi sistem AI, serta pengujian fungsionalitas aplikasi web pada lingkungan kerja nyata.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Tahap Evaluasi dan Penyusunan Laporan: Evaluasi hasil kerja serta penyusunan laporan akhir Praktik Kerja Lapangan.",
+    "level": 0
+  },
+  {
+    "type": "pagebreak"
+  },
+  {
+    "type": "h1",
+    "text": "BAB IV"
+  },
+  {
+    "type": "h1",
+    "text": "HASIL DAN PEMBAHASAN"
+  },
+  {
+    "type": "h2",
+    "text": "4.1 Kondisi Umum Fasilitas dan Tantangan Teknis"
+  },
+  {
+    "type": "p",
+    "text": "Kondisi industri makanan yang mengandalkan sistem kontrol konvensional (non-PLC) serta menerapkan zonasi ketat antara Clean Area dan Dirty Area memberikan tantangan tersendiri bagi penulis sebagai mahasiswa Teknik Mekatronika. Tanpa adanya PLC, fokus kegiatan bergeser pada analisis logika kabel (relay logic), instrumentasi diskret, otomasi mekanis sekuensial, serta manajemen higienitas kerja yang sangat ketat. Berikut disajikan uraian lengkap kegiatan Praktik Kerja Lapangan pada bidang maintenance yang disesuaikan dengan kondisi fasilitas tersebut."
+  },
+  {
+    "type": "h2",
+    "text": "4.2 Pemeliharaan dan Troubleshooting Sistem Kontrol Konvensional (Non-PLC)"
+  },
+  {
+    "type": "p",
+    "text": "Di area tanpa PLC, logika kendali mesin sepenuhnya mengandalkan komponen kelistrikan fisik sehingga tugas penulis lebih banyak berhubungan dengan pelacakan jalur kabel secara manual."
+  },
+  {
+    "type": "h3",
+    "text": "4.2.1 Analisis Logika Relay (Relay Logic Troubleshooting)"
+  },
+  {
+    "type": "p",
+    "text": "Penulis melacak kerusakan pada mesin yang berhenti beroperasi dengan membaca wiring diagram konvensional. Proses ini melibatkan pemeriksaan satu per satu kondisi kontak Normally Open (NO) dan Normally Closed (NC) pada relay, kontaktor, serta Thermal Overload Relay (TOR) menggunakan multitester untuk memastikan kontinuitas dan fungsi tiap komponen berjalan sebagaimana mestinya."
+  },
+  {
+    "type": "h3",
+    "text": "4.2.2 Pengaturan Sekuensial dengan Timer dan Counter Elektronik"
+  },
+  {
+    "type": "p",
+    "text": "Penulis melakukan kalibrasi dan penyetelan timer relay analog maupun digital serta komponen counter diskret yang berfungsi mengatur urutan kerja mesin, seperti waktu pengadukan pada mixer atau jeda waktu mundurnya silinder pneumatik pada mesin-mesin proses produksi."
+  },
+  {
+    "type": "h3",
+    "text": "4.2.3 Perawatan Komponen Input/Output Mekanis"
+  },
+  {
+    "type": "p",
+    "text": "Kegiatan meliputi pemeriksaan, pembersihan, dan penggantian limit switch, micro switch, foot switch, atau tombol push button yang telah aus. Pada sistem non-PLC, komponen-komponen fisik ini bertindak langsung memutus atau menyambung arus utama kendali sehingga kondisinya sangat menentukan keandalan operasi mesin."
+  },
+  {
+    "type": "h3",
+    "text": "4.2.4 Tuning Parameter Temperature Controller Dinamis"
+  },
+  {
+    "type": "p",
+    "text": "Penulis mengatur dan memastikan akurasi alat pengontrol suhu diskret (thermostat/digital temperature controller) pada mesin penggorengan (fryer) atau pemanas pengemas (sealer), termasuk mengecek kondisi sensor termokopel atau RTD (PT100) sebagai elemen sensor suhu utama."
+  },
+  {
+    "type": "h3",
+    "text": "4.2.5 Setting Inverter (VFD) melalui Keypad"
+  },
+  {
+    "type": "p",
+    "text": "Penulis melakukan pengaturan parameter kecepatan motor listrik pada sistem konveyor secara manual melalui panel VFD (inverter), termasuk pengaturan waktu akselerasi dan deselerasi tanpa instruksi dari program komputer atau PLC."
+  },
+  {
+    "type": "h2",
+    "text": "4.3 Aktivitas Maintenance di Area Kotor (Dirty Area)"
+  },
+  {
+    "type": "p",
+    "text": "Dirty area meliputi zona penerimaan bahan baku, pembongkaran, penggilingan (grinding), dan pencampuran (mixing). Area ini dicirikan oleh beban mekanis yang berat, kelembaban tinggi, dan paparan residu organik."
+  },
+  {
+    "type": "h3",
+    "text": "4.3.1 Overhaul dan Perbaikan Mekanis Berat"
+  },
+  {
+    "type": "p",
+    "text": "Penulis melakukan perawatan pada mesin-mesin berkekuatan besar seperti meat grinder, bowl cutter, atau konveyor ulir (screw conveyor). Pekerjaan ini melibatkan penggantian bearing, pengecekan roda gigi (gearbox), dan penyetelan ketegangan rantai penggerak."
+  },
+  {
+    "type": "h3",
+    "text": "4.3.2 Antisipasi Korsleting Akibat Kelembaban"
+  },
+  {
+    "type": "p",
+    "text": "Penulis memeriksa kekedapan kotak terminal motor listrik dan panel kontrol dari rembesan air atau uap sisa pembersihan produksi (washdown). Di area kotor, risiko kabel terkelupas atau korosi akibat cairan organik tergolong sangat tinggi sehingga pemeriksaan berkala menjadi krusial."
+  },
+  {
+    "type": "h3",
+    "text": "4.3.3 Perawatan Sistem Pneumatik Tekanan Tinggi"
+  },
+  {
+    "type": "p",
+    "text": "Kegiatan meliputi pemeriksaan silinder pneumatik yang menggerakkan katup-katup besar pembagi bahan baku, serta pembuangan kadar air pada tabung Filter, Regulator, Lubricator (FRL) secara rutin agar katup solenoid tidak macet akibat karat."
+  },
+  {
+    "type": "h2",
+    "text": "4.4 Aktivitas Maintenance di Area Bersih (Clean Area)"
+  },
+  {
+    "type": "p",
+    "text": "Clean area adalah zona setelah produk dimasak, masuk ke spiral freezer, hingga proses pengemasan (packaging). Standar higienitas di area ini bersifat mutlak untuk mencegah kontaminasi bakteri pada produk matang."
+  },
+  {
+    "type": "h3",
+    "text": "4.4.1 Penerapan Protokol Sanitasi Alat Kerja (Tool Sanitization)"
+  },
+  {
+    "type": "p",
+    "text": "Sebelum memasuki clean area, seluruh peralatan kerja seperti kunci pas, obeng, dan multitester wajib disterilkan menggunakan cairan disinfektan khusus. Penulis juga diwajibkan mengenakan pakaian khusus (seragam clean area, masker, penutup rambut) dan melewati air shower serta bak pencuci sepatu boot sebelum memasuki area tersebut."
+  },
+  {
+    "type": "h3",
+    "text": "4.4.2 Isolasi Alat Kerja (Dedicated Tools)"
+  },
+  {
+    "type": "p",
+    "text": "Prosedur kerja memastikan tidak ada peralatan kerja dari dirty area yang dibawa langsung ke clean area tanpa prosedur dekontaminasi yang benar, guna mencegah kontaminasi silang (cross-contamination) pada produk pangan."
+  },
+  {
+    "type": "h3",
+    "text": "4.4.3 Pemeliharaan Mesin Pengemas Sekuensial"
+  },
+  {
+    "type": "p",
+    "text": "Penulis turut merawat mesin packaging yang pergerakannya mengandalkan sistem mekanis murni, seperti camshaft, tuas link, dan roda gigi eksentrik, yang dipadukan dengan elemen pemanas (heater bar) berbekal sensor suhu diskret."
+  },
+  {
+    "type": "h3",
+    "text": "4.4.4 Pengecekan Sistem Otomasi Sensorik pada Metal Detector"
+  },
+  {
+    "type": "p",
+    "text": "Penulis memastikan sistem rejector, umumnya berupa pendorong pneumatik pada mesin Metal Detector atau Checkweigher, bekerja secara responsif ketika mendeteksi produk yang tidak sesuai standar, meskipun sistem kontrolnya berupa modul elektronik tertutup dan bukan berbasis PLC."
+  },
+  {
+    "type": "h2",
+    "text": "4.5 Keselamatan Kerja dan Dokumentasi Teknis"
+  },
+  {
+    "type": "h3",
+    "text": "4.5.1 Penerapan LOTO (Lockout/Tagout) Konvensional"
+  },
+  {
+    "type": "p",
+    "text": "Karena sistem tidak dikunci secara digital melalui program perangkat lunak, penguncian aliran energi saat perbaikan mesin dilakukan secara fisik pada sakelar utama (Main Circuit Breaker/MCB) panel dan katup utama pasokan angin pneumatik, dilengkapi gembok dan label peringatan."
+  },
+  {
+    "type": "h3",
+    "text": "4.5.2 Penyusunan Lembar Riwayat Kerusakan (History Card Mesin)"
+  },
+  {
+    "type": "p",
+    "text": "Penulis mencatat setiap gejala kerusakan, komponen kelistrikan atau mekanis yang diganti, serta durasi perbaikan secara manual pada history card mesin. Data ini sangat penting pada pabrik non-PLC untuk memetakan komponen apa yang paling sering mengalami kerusakan (breakdown) sehingga dapat menjadi dasar perencanaan preventive maintenance selanjutnya."
+  },
+  {
+    "type": "h2",
+    "text": "4.6 Pemantauan Sistem Refrigerasi Amonia (NH3) Dua Tahap"
+  },
+  {
+    "type": "p",
+    "text": "Selain kegiatan maintenance mesin produksi, penulis juga terlibat dalam pemantauan harian sistem refrigerasi amonia berskala industri yang menerapkan konfigurasi dua tahap (two-stage), mengingat adanya beban suhu sangat rendah (seperti pada Air Blast Freezer) dan beban suhu menengah (seperti pada ruang packing)."
+  },
+  {
+    "type": "h3",
+    "text": "4.6.1 Kompresor sebagai Jantung Sistem"
+  },
+  {
+    "type": "p",
+    "text": "Kompresor berfungsi menghisap gas refrigeran bertekanan rendah dan bersuhu rendah, kemudian memampatkannya menjadi gas bertekanan tinggi dan bersuhu tinggi. Berdasarkan pembagian kerja pada logsheet pabrik, kompresor dibagi menjadi tiga unit sesuai target suhu ruangan yang dilayani."
+  },
+  {
+    "type": "bullet",
+    "text": "Compressor 1 (CS, Chillroom, Anteroom, Flake Ice): Menangani ruangan bersuhu dingin medium, sekitar -18°C hingga 0°C.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Compressor 2 (Processing, Preparation, Water Chiller): Menangani ruangan bersuhu sejuk/AC sekitar 10°C hingga 15°C dan mendinginkan air produksi.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Compressor 3 (Air Blast Freezer/ABF): Menangani pembekuan ekstrem yang dapat mencapai -35°C hingga -40°C, umumnya bertindak sebagai Booster Compressor yang memompa gas menuju intercooler sebelum diteruskan ke kompresor lain.",
+    "level": 0
+  },
+  {
+    "type": "p",
+    "text": "Parameter yang dicatat pada logsheet meliputi tekanan hisap (press suction), tekanan buang (press discharge), arus motor (current motor), dan suhu oli (temperature oil), yang seluruhnya penting untuk memastikan kompresor tidak mengalami overheat atau bekerja melebihi kapasitasnya."
+  },
+  {
+    "type": "h3",
+    "text": "4.6.2 Evaporative Condenser sebagai Pembuang Panas"
+  },
+  {
+    "type": "p",
+    "text": "Gas panas dari kompresor dialirkan menuju Condensor 1 dan Condensor 2 yang berada di area atap atau ruang luar. Cara kerjanya adalah gas panas mengalir di dalam pipa, air disemprotkan dari bagian atas pipa, dan kipas berkapasitas besar menyedot udara dari bawah ke atas, sehingga penguapan air di luar pipa mendinginkan gas di dalamnya hingga berubah wujud menjadi cairan bertekanan tinggi."
+  },
+  {
+    "type": "h3",
+    "text": "4.6.3 Tangki Receiver dan Intercooler sebagai Pengatur Distribusi"
+  },
+  {
+    "type": "p",
+    "text": "Berbeda dengan sistem pendingin rumah tangga yang menyalurkan refrigeran cair langsung ke ruangan, sistem industri memanfaatkan tangki-tangki besar (vessels) demi efisiensi dan keamanan operasional."
+  },
+  {
+    "type": "bullet",
+    "text": "High Receiver: Menampung cairan refrigeran dari kondensor sebagai tandon utama sebelum disalurkan ke seluruh pabrik.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Low Receiver (Tangki 1 untuk Cold Storage dan Tangki 3 untuk ABF): Tabung besar berinsulasi tebal yang menampung cairan dari High Receiver dan mengalami penurunan tekanan sehingga suhunya turun drastis. Tangki ini memisahkan fase cair dan gas; pompa yang arusnya dicatat pada logsheet memompa cairan dingin ke ruangan, sementara gas yang menguap ditarik kembali oleh kompresor.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Intercooler (Tangki 2): Berfungsi mendinginkan gas buangan kompresor ABF yang bekerja sangat keras hingga -40°C dan menghasilkan gas bersuhu sangat tinggi, menggunakan cipratan amonia cair sebelum gas tersebut dihisap oleh kompresor tahap kedua, guna mencegah kerusakan kompresor akibat overheat.",
+    "level": 0
+  },
+  {
+    "type": "h3",
+    "text": "4.6.4 Evaporator dan Ruangan Target Pendinginan"
+  },
+  {
+    "type": "p",
+    "text": "Cairan dingin dari Low Receiver dipompa menuju pipa-pipa evaporator pada plafon ruangan, kemudian kipas (fan evaporator) meniupkan hawa dingin ke seluruh ruangan sesuai fungsinya masing-masing."
+  },
+  {
+    "type": "bullet",
+    "text": "Air Blast Freezer (ABF): Ruangan pembeku cepat dengan hembusan angin sangat dingin untuk membekukan daging ayam dalam hitungan jam.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Cold Storage (CS): Gudang penyimpanan daging beku agar tetap awet dalam jangka waktu berbulan-bulan.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Anteroom (Ante Loading/Input CS): Ruang transisi sebelum memasuki Cold Storage, berfungsi mencegah udara panas dari luar langsung berbenturan dengan udara dingin di dalam CS saat pintu dibuka, sehingga mencegah kabut tebal dan pembentukan bunga es.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Chilling Room, Preparation, dan Packing: Ruangan bersuhu sejuk agar daging tidak cepat mengalami pembusukan selama proses pemotongan dan pengemasan berlangsung.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Water Chiller: Berfungsi mendinginkan air, umumnya digunakan untuk mencuci karkas ayam agar suhunya cepat turun setelah proses penyembelihan.",
+    "level": 0
+  },
+  {
+    "type": "h3",
+    "text": "4.6.5 Panel Kontrol/Motor Control Center (MCC) sebagai Otak Sistem"
+  },
+  {
+    "type": "p",
+    "text": "Panel MCC berukuran besar berfungsi sebagai pusat kendali permesinan refrigerasi. Lampu indikator hijau/merah menandakan status Run/Trip pada kompresor, pompa tangki, dan fan evaporator, sedangkan indikator digital menunjukkan pembacaan sensor suhu dan tekanan secara real-time dari berbagai tangki dan ruangan. Data inilah yang menjadi sumber pengambilan angka tekanan hisap (press low), tekanan buang (press high), dan level cairan tangki untuk dicatat pada logsheet harian."
+  },
+  {
+    "type": "h3",
+    "text": "4.6.6 Parameter Logsheet Harian Sistem Refrigerasi"
+  },
+  {
+    "type": "p",
+    "text": "Logsheet harian yang menjadi tanggung jawab penulis untuk dipantau dan dicatat mencakup parameter dari berbagai titik pengukuran berikut:"
+  },
+  {
+    "type": "bullet",
+    "text": "Cold Storage (beserta fan evaporator nomor 1 dan 2).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Anteroom Loading (beserta fan evaporator).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Transit Room (beserta fan evaporator).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Anteroom Input Cold Storage (beserta fan evaporator).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Chilling Room (beserta fan evaporator).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Preparation Room (beserta fan evaporator).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Packing Room (beserta fan evaporator nomor 1 dan 2).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Water Chiller.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Air Blast Freezer 1, ABF 2, dan ABF 3.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Condensor 1 dan Condensor 2.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Tekanan hisap (press low), tekanan buang (press high), level cairan low receiver, arus, dan tekanan pompa pada tiga tangki, yaitu Tangki 1 (Low Receiver Cold Storage), Tangki 2 (Low Receiver Intercooler), dan Tangki 3 (Low Receiver ABF).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Tangki High Receiver (level dan tekanan high receiver).",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Compressor No. 1 (CS, Chillroom, Anteroom, dan Flake Ice), Compressor No. 2 (Processing, Preparation, Water Chiller), dan Compressor No. 3 (ABF), masing-masing dengan parameter tekanan hisap (press suction), tekanan buang (press discharge), tekanan oli (press oil), waktu operasi (run time), arus motor (current motor), arus pompa oli (current pump oil), kapasitas (capacity), dan suhu oli (temperature oil).",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "4.7 Proyek Digitalisasi I: LB-Counter - Sistem Otomasi Penghitung Ayam Berbasis IoT dan Kecerdasan Buatan"
+  },
+  {
+    "type": "p",
+    "text": "Sebagai judul utama laporan ini, penulis merancang dan mengembangkan proyek Digitalisasi Lini Produksi berupa Sistem Otomasi Penghitung Ayam (LB-Counter) berbasis Internet of Things (IoT) dan Kecerdasan Buatan. Sistem ini dirancang khusus untuk memodernisasi proses pencatatan jumlah ayam di lingkungan pabrik, menggantikan pencatatan manual yang rawan human error menjadi sistem digital yang otomatis, akurat, dan bekerja secara real-time."
+  },
+  {
+    "type": "h3",
+    "text": "4.7.1 Komponen Utama Sistem"
+  },
+  {
+    "type": "p",
+    "text": "Sistem LB-Counter memadukan tiga elemen utama, yaitu kamera pengawas di lapangan, unit pemrosesan kecerdasan buatan, dan aplikasi web sebagai dashboard operator."
+  },
+  {
+    "type": "bullet",
+    "text": "Kamera Pengawas (Hikvision IP Camera): Berfungsi sebagai mata di lapangan, menangkap live stream video melalui protokol Real Time Streaming Protocol (RTSP) dari ayam yang sedang bergerak atau dipindahkan dari truk logistik.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Unit Pemrosesan AI (YOLOv8 dengan ByteTrack/BoT-SORT): Merupakan bagian inti program yang dilatih ulang (retrained) menggunakan sampel foto ayam asli agar model dapat mengenali bentuk ayam dengan akurasi tinggi.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Aplikasi Web (Flask Framework): Berfungsi sebagai antarmuka monitor bagi operator, menampilkan video langsung, jumlah hitungan, serta tombol kendali sistem.",
+    "level": 0
+  },
+  {
+    "type": "h3",
+    "text": "4.7.2 Alur Deteksi dan Penghitungan"
+  },
+  {
+    "type": "p",
+    "text": "Ketika video dari kamera diterima oleh program, sistem melakukan tiga tahapan pemrosesan dalam hitungan milidetik, yaitu deteksi objek, pelacakan objek, dan penghitungan menggunakan garis batas virtual."
+  },
+  {
+    "type": "numbered",
+    "text": "Mendeteksi Objek (Detection): Model YOLOv8 memindai setiap frame video dan memberikan kotak penanda (bounding box) pada setiap ayam yang terlihat.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Mengunci dan Melacak (Tracking): Untuk mencegah satu ayam terhitung dua kali saat bergerak, sistem memanfaatkan algoritma tracker yang memberikan identitas unik (ID) pada tiap ayam yang muncul dan mempertahankan ID tersebut selama ayam bergerak melintasi frame.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Garis Hitung Virtual (Counting Line): Sistem membuat garis batas tak terlihat pada layar; ketika ID ayam melewati garis batas tersebut, sistem secara otomatis menambah angka hitungan.",
+    "level": 0
+  },
+  {
+    "type": "h3",
+    "text": "4.7.3 Manajemen Data per Truk (Rit)"
+  },
+  {
+    "type": "p",
+    "text": "Program LB-Counter tidak hanya menghitung total ayam secara akumulatif, melainkan juga dirancang agar selaras dengan kebutuhan operasional logistik pabrik."
+  },
+  {
+    "type": "bullet",
+    "text": "Penyimpanan Otomatis (Log Repository): Setiap hasil hitungan langsung dicatat dan disimpan ke dalam basis data lokal, sehingga data tidak hilang meskipun terjadi pemadaman atau kegagalan sistem secara tiba-tiba.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Tombol Reset Kendali: Ketika satu truk (satu rit) telah selesai proses bongkar muat, operator cukup menekan tombol reset/next truck pada layar web. Sistem secara otomatis akan menyimpan total hitungan truk tersebut ke dalam riwayat (log), kemudian mengembalikan angka hitungan pada layar menjadi nol agar siap menghitung truk berikutnya.",
+    "level": 0
+  },
+  {
+    "type": "h3",
+    "text": "4.7.4 Optimasi Perangkat Keras (Hardware-Ready)"
+  },
+  {
+    "type": "p",
+    "text": "Agar program dapat dijalankan pada komputer kantor standar tanpa memerlukan kartu grafis (GPU) khusus, model AI dikonversi ke dalam format OpenVINO (Intel Optimization). Format ini membuat program berjalan ringan dan hemat konsumsi daya tanpa membebani prosesor secara berlebihan, sehingga sistem ini siap ditempatkan pada unit komputer kantor (seperti PC ThinkCentre) untuk beroperasi dalam jangka panjang secara stabil."
+  },
+  {
+    "type": "h2",
+    "text": "4.8 Proyek Digitalisasi II: Implementasi Web Logsheet Lintas Departemen"
+  },
+  {
+    "type": "p",
+    "text": "Selain sistem LB-Counter, penulis turut merancang proyek digitalisasi kedua berupa Sistem Web Logsheet lintas departemen guna menggantikan pencatatan berbasis kertas (paperless system) yang selama ini digunakan pada logsheet amonia, history kerusakan mesin produksi, dan checklist Quality Control (QC)."
+  },
+  {
+    "type": "h3",
+    "text": "4.8.1 Pengumpulan Kebutuhan (Requirement Gathering)"
+  },
+  {
+    "type": "p",
+    "text": "Tahap awal dilakukan dengan mengumpulkan sampel seluruh formulir kertas yang digunakan pada berbagai departemen, seperti logsheet amonia, formulir history kerusakan mesin produksi, dan checklist QC, untuk memahami struktur data dan kebutuhan fungsional sistem yang akan dibangun."
+  },
+  {
+    "type": "h3",
+    "text": "4.8.2 Desain Basis Data (Database)"
+  },
+  {
+    "type": "p",
+    "text": "Penulis merancang Entity Relationship Diagram (ERD) menggunakan basis data MySQL untuk menciptakan struktur tabel yang saling terhubung antardepartemen, dilengkapi dengan sistem otentikasi login pengguna berbasis peran, yaitu Operator, Teknisi, dan Supervisor, guna menjaga keamanan dan validitas akses data."
+  },
+  {
+    "type": "h3",
+    "text": "4.8.3 Pengembangan Antarmuka (UI/UX Web)"
+  },
+  {
+    "type": "p",
+    "text": "Penulis membangun formulir input harian berbasis HTML dan Bootstrap yang dioptimalkan untuk perangkat seluler (mobile-responsive), sehingga setiap operator lini dapat mengisi data suhu kompresor atau mencatat kerusakan mesin secara instan melalui gawai genggam masing-masing tanpa perlu mengakses komputer meja."
+  },
+  {
+    "type": "pagebreak"
+  },
+  {
+    "type": "h1",
+    "text": "BAB V"
+  },
+  {
+    "type": "h1",
+    "text": "PENUTUP"
+  },
+  {
+    "type": "h2",
+    "text": "5.1 Kesimpulan"
+  },
+  {
+    "type": "p",
+    "text": "Berdasarkan hasil pelaksanaan Praktik Kerja Lapangan selama 3 (tiga) bulan di PT. Charoen Pokphand Indonesia - Food Division, dapat disimpulkan beberapa hal sebagai berikut:"
+  },
+  {
+    "type": "numbered",
+    "text": "Pemeliharaan mesin produksi pada fasilitas berbasis sistem kontrol konvensional (non-PLC) menuntut penguasaan analisis relay logic, instrumentasi diskret, serta kepatuhan ketat terhadap prosedur zonasi Clean Area dan Dirty Area guna menjamin keamanan pangan.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Sistem Refrigerasi Amonia (NH3) dua tahap merupakan sistem yang kompleks dan kritikal, memerlukan pemantauan parameter tekanan, suhu, dan arus secara ketat pada setiap komponen mulai dari kompresor, kondensor, tangki receiver, hingga evaporator untuk menjaga keandalan operasional pabrik.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Implementasi Sistem LB-Counter berbasis kecerdasan buatan (YOLOv8) berhasil dirancang sebagai solusi otomasi penghitungan ayam yang lebih akurat dan real-time dibandingkan metode manual, serta dioptimasi agar dapat berjalan pada perangkat keras standar melalui konversi model ke format OpenVINO.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Perancangan Web Logsheet Paperless lintas departemen berhasil dirumuskan mulai dari tahap pengumpulan kebutuhan, desain basis data (ERD), hingga pengembangan antarmuka berbasis web yang responsif, sebagai solusi digitalisasi pencatatan data operasional pabrik yang sebelumnya berbasis kertas.",
+    "level": 0
+  },
+  {
+    "type": "numbered",
+    "text": "Kegiatan Praktik Kerja Lapangan ini memberikan pengalaman lintas disiplin ilmu Teknik Mekatronika secara menyeluruh, mencakup kelistrikan industri konvensional, mekanika, sistem refrigerasi, kecerdasan buatan, dan pengembangan perangkat lunak berbasis web.",
+    "level": 0
+  },
+  {
+    "type": "h2",
+    "text": "5.2 Saran"
+  },
+  {
+    "type": "p",
+    "text": "Berdasarkan pengalaman dan temuan selama pelaksanaan Praktik Kerja Lapangan, penulis menyampaikan beberapa saran sebagai berikut:"
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Perusahaan: Disarankan untuk mempertimbangkan migrasi bertahap dari sistem kontrol konvensional menuju sistem berbasis PLC pada mesin-mesin kritis, guna mempermudah proses troubleshooting dan meningkatkan fleksibilitas pengembangan otomasi di masa mendatang. Selain itu, perusahaan disarankan untuk melanjutkan implementasi sistem LB-Counter dan Web Logsheet Paperless secara penuh (full deployment) pada seluruh lini produksi guna memaksimalkan manfaat efisiensi yang telah dirasakan selama masa uji coba.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Institusi Pendidikan: Disarankan untuk memperkuat pembekalan mahasiswa terkait sistem kontrol konvensional (relay logic) dan dasar-dasar sistem refrigerasi industri sebelum pelaksanaan PKL, mengingat tidak semua industri pangan telah menerapkan otomasi berbasis PLC secara menyeluruh.",
+    "level": 0
+  },
+  {
+    "type": "bullet",
+    "text": "Bagi Mahasiswa Selanjutnya: Disarankan untuk lebih proaktif dalam menggali permasalahan riil di lapangan sebagai peluang pengembangan proyek digitalisasi tambahan, serta membangun komunikasi yang baik dengan seluruh staf dan operator guna memperlancar proses pengumpulan data dan pelaksanaan proyek selama PKL berlangsung.",
+    "level": 0
+  }
+]
